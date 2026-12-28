@@ -48,7 +48,7 @@
             <figure><img src="images/formation.svg" alt="Atelier formation" width="800" height="600">
               <figcaption>Atelier formation</figcaption>
             </figure>
-            <figure><img src="images/boissons.svg" alt="Jus de fruits" width="800" height="600">
+            <figure><img src="images/boissons/photo_baobab.png" alt="Jus de fruits" width="800" height="600">
               <figcaption>Jus de fruits</figcaption>
             </figure>
             <!-- Copie pour un défilement sans coupure -->
@@ -61,7 +61,7 @@
             <figure aria-hidden="true"><img src="images/formation.svg" alt="" width="800" height="600">
               <figcaption>Atelier formation</figcaption>
             </figure>
-            <figure aria-hidden="true"><img src="images/boissons.svg" alt="" width="800" height="600">
+            <figure aria-hidden="true"><img src="images/boissons/photo_baobab.png" alt="" width="800" height="600">
               <figcaption>Jus de fruits</figcaption>
             </figure>
           </div>
@@ -95,10 +95,11 @@
           </div>
         </article>
         <article>
-          <div class="ph">Photo : boissons</div>
+          <div class="ph"><img class="imgoffre" src="images/boissons/photo_baobab.png" alt="Photo jus baobab"
+              width="800" height="600"></div>
           <div class="txt">
             <h3>Boissons</h3>
-            <p>Ananas-gingembre, bissap, baobab, mangue.</p>
+            <p>Baobab - Ananas-gingembre - Bissap - Ananas...</p>
           </div>
         </article>
       </div>
@@ -124,17 +125,22 @@
     <!-- Formulaire de devis, envoyé par WhatsApp (voir js/script.js) -->
     <section id="contact">
       <h2>Demander un devis</h2>
-      <form id="devis">
-        <label>Votre nom<input name="nom" required></label>
-        <label>Offre souhaitée<select name="offre">
-            <option>Pâtisserie</option>
-            <option>Service traiteur</option>
-            <option>Atelier formation</option>
-            <option>Boissons</option>
-          </select></label>
-        <label>Votre besoin<textarea name="besoin" rows="4" required></textarea></label>
-        <button class="btn">Envoyer sur WhatsApp</button>
-      </form>
+      <div class="contact-grille">
+        <form id="devis">
+          <label>Votre nom<input name="nom" required></label>
+          <label>Offre souhaitée<select name="offre">
+              <option>Pâtisserie</option>
+              <option>Service traiteur</option>
+              <option>Atelier formation</option>
+              <option>Boissons</option>
+            </select></label>
+          <label>Votre besoin<textarea name="besoin" rows="4" required></textarea></label>
+          <button class="btn">Envoyer sur WhatsApp</button>
+        </form>
+        <!-- Illustration : 800 × 900 px (portrait 8:9). Une photo de même ratio convient aussi -->
+        <img class="illustration" src="images/contact.svg"
+          alt="Illustration : gâteau, verre de jus et cloche de traiteur" width="800" height="900" loading="lazy">
+      </div>
     </section>
   </main>
   <!-- Pied de page : coordonnées -->

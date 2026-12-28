@@ -12,12 +12,18 @@
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 
 <body>
   <!-- Barre du haut : nom, bouton « Menu » (mobile) et navigation -->
   <header>
     <span class="logo">Nathy Events</span>
+    <button id="theme" type="button"></button>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav"><a href="#accueil">Accueil</a><a href="#offres">Offres</a><a href="#galerie">Galerie</a><a
         href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
@@ -144,8 +150,29 @@
     </section>
   </main>
   <!-- Pied de page : coordonnées -->
-  <footer>Téléphone : <a href="tel:+237699569726">+237 699 56 97 26</a> / <a href="tel:+237677579201">+237 677 57 92
-      01</a><br>E-mail : [E-MAIL]<br>Ville : [VILLE]</footer>
+  <!-- Pied de page : présentation, navigation, contact -->
+  <footer>
+    <div class="pied">
+      <div>
+        <p class="logo">Nathy Events</p>
+        <p>Des saveurs pour vos plus beaux moments.</p>
+      </div>
+      <nav class="pied-nav" aria-label="Liens du pied de page">
+        <h3>Navigation</h3>
+        <a href="#accueil">Accueil</a>
+        <a href="#offres">Offres</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#apropos">À propos</a>
+      </nav>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+237699569726">+237 699 56 97 26</a>
+        <a href="tel:+237677579201">+237 677 57 92 01</a>
+        <p>E-mail : [E-MAIL]<br>Ville : [VILLE]</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Nathy Events. Tous droits réservés.</p>
+  </footer>
   <!-- Bouton WhatsApp flottant, toujours visible -->
   <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
   <!-- Script chargé en fin de page, quand les éléments existent déjà -->

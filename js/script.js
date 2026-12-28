@@ -31,3 +31,17 @@ document.getElementById("devis").onsubmit = e => {
   ].join("\n");
   window.open(lien(message, "_blank", "noopener"));
 };
+
+// Apparition des éléments quand ils entrent à l'écran
+if ("IntersectionObserver" in window) {
+  const observateur = new IntersectionObserver(entrees => {
+    entrees.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.animationDelay = i * 0.1 + "s"; // effet en cascade
+      e.target.classList.replace("cache", "apparait");
+      observateur.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll("section:not(.hero) h2, article, .gal .ph, #apropos p, #devis, .illustration")
+    .forEach(el => { el.classList.add("cache"); observateur.observe(el); });
+}

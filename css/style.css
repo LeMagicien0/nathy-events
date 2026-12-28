@@ -27,7 +27,14 @@ h1,
 h2,
 .logo {
     font-family: "Playfair Display", Georgia, serif;
-    line-height: 1.15
+    line-height: 1.15;
+    line-height: 1.16
+}
+
+.logo {
+    font-family: "Great Vibes";
+    font-weight: bold;
+    font-style: normal;
 }
 
 h1 {
@@ -54,7 +61,7 @@ header {
 }
 
 .logo {
-    font-size: 1.6rem
+    font-size: 1.9rem
 }
 
 #menu {
@@ -197,6 +204,60 @@ footer {
     color: var(--creme);
     text-align: center;
     padding: 2rem 5% 6rem
+}
+
+/* Pied de page : une colonne sur téléphone, trois dès 700 px */
+footer {
+    text-align: left;
+    padding: 3rem 5% 6rem;
+    border-top: 6px solid var(--or)
+}
+
+.pied {
+    display: grid;
+    gap: 2rem
+}
+
+.pied h3 {
+    color: var(--or);
+    margin: 0 0 .6rem
+}
+
+.pied p {
+    margin: 0 0 .5rem
+}
+
+.pied a {
+    display: block;
+    width: fit-content;
+    padding: .25rem 0;
+    color: inherit;
+    text-decoration: none
+}
+
+.pied a:hover {
+    color: var(--or);
+    text-decoration: underline
+}
+
+/* Annule le style du menu principal, qui vise aussi toute balise nav */
+.pied-nav {
+    display: block;
+    width: auto
+}
+
+.copyright {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #ffffff33;
+    text-align: center;
+    font-size: .85rem
+}
+
+@media(min-width:700px) {
+    .pied {
+        grid-template-columns: 2fr 1fr 1fr
+    }
 }
 
 .wa {
@@ -374,4 +435,150 @@ figcaption {
 
 footer a {
     color: inherit
+}
+
+/* Bouton de thème */
+#theme {
+    margin-left: auto;
+    margin-right: .5rem;
+    background: none;
+    border: 2px solid currentColor;
+    border-radius: 12px;
+    color: inherit;
+    font: inherit;
+    padding: .4rem .7rem;
+    cursor: pointer
+}
+
+@media(min-width:900px) {
+    header nav {
+        margin-left: auto
+    }
+
+    #theme {
+        order: 1;
+        margin: 0 0 0 1.5rem
+    }
+}
+
+/* Mode sombre */
+[data-theme="sombre"] {
+    color-scheme: dark
+}
+
+[data-theme="sombre"] body,
+[data-theme="sombre"] header {
+    background: #0f1a14;
+    color: #f3ead3
+}
+
+[data-theme="sombre"] #menu {
+    color: #f3ead3;
+    border-color: #f3ead3
+}
+
+[data-theme="sombre"] .offres,
+[data-theme="sombre"] footer {
+    background: #12301f
+}
+
+[data-theme="sombre"] article {
+    background: #1c2b22;
+    color: #f3ead3
+}
+
+[data-theme="sombre"] .ph {
+    background: #2b3a30;
+    color: #f3ead3
+}
+
+[data-theme="sombre"] input,
+[data-theme="sombre"] select,
+[data-theme="sombre"] textarea {
+    background: #1c2b22;
+    color: #f3ead3;
+    border-color: #7d9486
+}
+
+/* Icône du bouton de thème */
+#theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0
+}
+
+#theme svg {
+    display: block
+}
+
+/* Transition entre les thèmes : on retire le fondu par défaut au profit du cercle */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal
+}
+
+/* L'icône tourne en apparaissant */
+@media(prefers-reduced-motion:no-preference) {
+    #theme svg {
+        animation: pivoter .6s ease-out
+    }
+
+    @keyframes pivoter {
+        from {
+            opacity: 0;
+            transform: rotate(-120deg) scale(.4)
+        }
+    }
+}
+
+/* Animations, seulement si l'appareil ne demande pas de les réduire */
+@media(prefers-reduced-motion:no-preference) {
+    @keyframes monter {
+        from {
+            opacity: 0;
+            transform: translateY(30px)
+        }
+    }
+
+    /* Entrée de l'accueil : le texte puis le panneau */
+    .hero>div:not(.hero-bg) {
+        animation: monter .8s ease-out backwards
+    }
+
+    .hero>.verre {
+        animation-delay: .25s
+    }
+
+    /* Apparition au défilement (classes posées par js/script.js) */
+    .cache {
+        opacity: 0
+    }
+
+    .apparait {
+        animation: monter .7s ease-out backwards
+    }
+
+    /* Survol des cartes, boutons et photos */
+    article,
+    .btn,
+    .gal .ph {
+        transition: transform .25s, box-shadow .25s
+    }
+
+    article:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 14px 28px #0005
+    }
+
+    .btn:hover {
+        transform: scale(1.05)
+    }
+
+    .gal .ph:hover {
+        transform: scale(1.03)
+    }
 }

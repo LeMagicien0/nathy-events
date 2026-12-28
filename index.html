@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<!-- En-tête : titre, description pour les moteurs de recherche, polices et styles -->
+
+<head>
+  <meta charset="utf-8">
+  <!-- Indispensable au responsive : adapte la page à la largeur de l’écran -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nathy Events – Pâtisserie, traiteur, ateliers et jus</title>
+  <meta name="description" content="Nathy Events : pâtisserie, service traiteur, atelier formation et boissons.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Barre du haut : nom, bouton « Menu » (mobile) et navigation -->
+  <header>
+    <span class="logo">Nathy Events</span>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav"><a href="#accueil">Accueil</a><a href="#offres">Offres</a><a href="#galerie">Galerie</a><a
+        href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <!-- Accueil : accroche, bouton de devis et grande photo -->
+    <section class="hero" id="accueil">
+      <div>
+        <h1>Des saveurs pour vos plus beaux moments</h1>
+        <p>Pâtisserie, traiteur, ateliers et jus pasteurisés.</p><a class="btn" href="#contact">Demander un devis</a>
+      </div>
+      <div class="ph">Grande photo d’un buffet</div>
+    </section>
+    <!-- Les quatre offres, une carte par offre -->
+    <section class="offres" id="offres">
+      <h2>Nos offres</h2>
+      <div class="grid">
+        <article>
+          <div class="ph">Photo : pâtisserie</div>
+          <div class="txt">
+            <h3>Pâtisserie</h3>
+            <p>Gâteaux et douceurs sur commande.</p>
+          </div>
+        </article>
+        <article>
+          <div class="ph">Photo : service traiteur</div>
+          <div class="txt">
+            <h3>Service traiteur</h3>
+            <p>Réceptions, mariages et événements d’entreprise.</p>
+          </div>
+        </article>
+        <article>
+          <div class="ph">Photo : atelier formation</div>
+          <div class="txt">
+            <h3>Atelier formation</h3>
+            <p>Apprendre en petit groupe.</p>
+          </div>
+        </article>
+        <article>
+          <div class="ph">Photo : boissons</div>
+          <div class="txt">
+            <h3>Boissons</h3>
+            <p>Ananas-gingembre, bissap, baobab, mangue.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- Galerie : remplacer chaque bloc « ph » par une image du dossier images/ -->
+    <section id="galerie">
+      <h2>Nos réalisations</h2>
+      <div class="gal">
+        <div class="ph">Réalisation 1</div>
+        <div class="ph">Réalisation 2</div>
+        <div class="ph">Réalisation 3</div>
+        <div class="ph">Réalisation 4</div>
+        <div class="ph">Réalisation 5</div>
+        <div class="ph">Réalisation 6</div>
+      </div>
+    </section>
+    <!-- Présentation de l’entreprise (texte à compléter) -->
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p>[Présentez ici l’histoire et les valeurs de Nathy Events.]</p>
+    </section>
+    <!-- Formulaire de devis, envoyé par WhatsApp (voir js/script.js) -->
+    <section id="contact">
+      <h2>Demander un devis</h2>
+      <form id="devis">
+        <label>Votre nom<input name="nom" required></label>
+        <label>Offre souhaitée<select name="offre">
+            <option>Pâtisserie</option>
+            <option>Service traiteur</option>
+            <option>Atelier formation</option>
+            <option>Boissons</option>
+          </select></label>
+        <label>Votre besoin<textarea name="besoin" rows="4" required></textarea></label>
+        <button class="btn">Envoyer sur WhatsApp</button>
+      </form>
+    </section>
+  </main>
+  <!-- Pied de page : coordonnées -->
+  <footer>Téléphone : <a href="tel:+237699569726">+237 699 56 97 26</a> / <a href="tel:+237677579201">+237 677 57 92
+      01</a><br>E-mail : [E-MAIL]<br>Ville : [VILLE]</footer>
+  <!-- Bouton WhatsApp flottant, toujours visible -->
+  <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <!-- Script chargé en fin de page, quand les éléments existent déjà -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>

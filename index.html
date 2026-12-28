@@ -25,13 +25,51 @@
   <main>
     <!-- Accueil : accroche, bouton de devis et grande photo -->
     <section class="hero" id="accueil">
+      <!-- Image de fond fixe (images/accueil-fond.svg) -->
+      <!-- Taille du fond : 1600 × 1000 px (paysage), JPG ou WebP, idéalement moins de 300 Ko -->
+      <div class="hero-bg" aria-hidden="true"></div>
       <div>
         <h1>Des saveurs pour vos plus beaux moments</h1>
         <p>Pâtisserie, traiteur, ateliers et jus pasteurisés.</p><a class="btn" href="#contact">Demander un devis</a>
       </div>
-      <div class="ph">Grande photo d’un buffet</div>
+      <!-- Panneau flouté : titre puis images qui défilent -->
+      <div class="verre">
+        <h2>Nos savoir-faire</h2>
+        <div class="defile" tabindex="0">
+          <div class="piste">
+            <!-- Taille : 800 × 600 px (ratio 4:3), idéalement moins de 100 Ko chacune -->
+            <!-- Images à remplacer dans images/ -->
+            <figure><img src="images/patisserie.svg" alt="Pâtisserie" width="800" height="600">
+              <figcaption>Pâtisserie</figcaption>
+            </figure>
+            <figure><img src="images/traiteur.svg" alt="Service traiteur" width="800" height="600">
+              <figcaption>Service traiteur</figcaption>
+            </figure>
+            <figure><img src="images/formation.svg" alt="Atelier formation" width="800" height="600">
+              <figcaption>Atelier formation</figcaption>
+            </figure>
+            <figure><img src="images/boissons.svg" alt="Jus de fruits" width="800" height="600">
+              <figcaption>Jus de fruits</figcaption>
+            </figure>
+            <!-- Copie pour un défilement sans coupure -->
+            <figure aria-hidden="true"><img src="images/patisserie.svg" alt="" width="800" height="600">
+              <figcaption>Pâtisserie</figcaption>
+            </figure>
+            <figure aria-hidden="true"><img src="images/traiteur.svg" alt="" width="800" height="600">
+              <figcaption>Service traiteur</figcaption>
+            </figure>
+            <figure aria-hidden="true"><img src="images/formation.svg" alt="" width="800" height="600">
+              <figcaption>Atelier formation</figcaption>
+            </figure>
+            <figure aria-hidden="true"><img src="images/boissons.svg" alt="" width="800" height="600">
+              <figcaption>Jus de fruits</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
     </section>
     <!-- Les quatre offres, une carte par offre -->
+    <!-- Photos des cartes d’offres : 800 × 600 px (ratio 4:3) -->
     <section class="offres" id="offres">
       <h2>Nos offres</h2>
       <div class="grid">
@@ -66,6 +104,7 @@
       </div>
     </section>
     <!-- Galerie : remplacer chaque bloc « ph » par une image du dossier images/ -->
+    <!-- Photos de galerie : 800 × 600 px (ratio 4:3) -->
     <section id="galerie">
       <h2>Nos réalisations</h2>
       <div class="gal">

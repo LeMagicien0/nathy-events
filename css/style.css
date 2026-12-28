@@ -109,6 +109,7 @@ form {
     cursor: pointer
 }
 
+/* Emplacements offres et galerie : ratio 4:3 (800 × 600 px) */
 .ph {
     display: grid;
     place-items: center;
@@ -196,6 +197,98 @@ footer {
     outline-offset: 2px
 }
 
+/* Accueil : le fond reste immobile (clip-path le limite à la section), la section suivante passe par-dessus */
+.hero {
+    position: relative;
+    clip-path: inset(0);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: calc(100vh - 76px);
+    color: var(--creme)
+}
+
+/* Image de fond : 1600 × 1000 px. Sur téléphone, les côtés sont rognés : garder le sujet au centre */
+.hero-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#3a506bb3, #0b2418b3), url("../images/cover.jpeg") center/cover
+}
+
+/* Panneau transparent avec flou */
+.verre {
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: 24px;
+    background: #ffffff26;
+    border: 1px solid #ffffff55;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px)
+}
+
+.verre h2 {
+    margin-bottom: 1rem;
+    text-align: center
+}
+
+/* Défilement continu, en pause au survol ou au toucher */
+.defile {
+    overflow: hidden
+}
+
+.piste {
+    display: flex;
+    width: max-content;
+    animation: defiler 25s linear infinite
+}
+
+.defile:hover .piste,
+.defile:focus-within .piste,
+.defile:focus .piste {
+    animation-play-state: paused
+}
+
+/* Affichage : 220 × 165 px. Fournir du 800 × 600 px pour rester net */
+figure {
+    width: 220px;
+    margin: 0 1rem 0 0;
+    text-align: center
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 16px
+}
+
+figcaption {
+    margin-top: .5rem;
+    font-weight: 600
+}
+
+@keyframes defiler {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+/* Sans animation : défilement manuel */
+@media(prefers-reduced-motion:reduce) {
+    .piste {
+        animation: none
+    }
+
+    .defile {
+        overflow-x: auto
+    }
+
+    figure[aria-hidden] {
+        display: none
+    }
+}
+
 /* Responsive : tablette (640 px), ordinateur (900 px), grand écran (1100 px) */
 @media(min-width:640px) {
     .grid {
@@ -219,7 +312,7 @@ footer {
     }
 
     .hero {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center
     }
 }

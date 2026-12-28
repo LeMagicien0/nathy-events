@@ -180,6 +180,12 @@ form {
     max-width: 36rem
 }
 
+/* Champs variables du formulaire */
+#champs {
+    display: grid;
+    gap: 1.25rem
+}
+
 label {
     display: grid;
     gap: .3rem;
@@ -580,5 +586,135 @@ footer a {
 
     .gal .ph:hover {
         transform: scale(1.03)
+    }
+}
+
+/* Boutons « Commander » alignés en bas des cartes */
+.offres article {
+    display: flex;
+    flex-direction: column
+}
+
+.offres .txt {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start
+}
+
+.commander {
+    margin-top: auto
+}
+
+.offres .txt p {
+    margin-bottom: 1rem
+}
+
+/* Popup du formulaire */
+#popup {
+    width: min(92vw, 34rem);
+    max-height: 90vh;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: var(--creme);
+    color: var(--vert);
+    box-shadow: 0 20px 60px #0008;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden
+        /* c'est .popup-corps qui défile, pas la popup */
+}
+
+#popup:not([open]) {
+    display: none
+}
+
+
+#popup::backdrop {
+    background: #0009;
+    backdrop-filter: blur(4px)
+}
+
+/* En-tête : le bouton ✕ reste toujours visible */
+.popup-entete {
+    display: flex;
+    justify-content: flex-end;
+    padding: .8rem 1rem 0
+}
+
+.fermer {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 1.1rem;
+    cursor: pointer
+}
+
+.popup-corps {
+    padding: 0 1.25rem 1.25rem;
+    overflow-y: auto
+}
+
+#popup h2 {
+    margin: .75rem 0 1rem
+}
+
+[data-theme="sombre"] #popup {
+    background: #0f1a14;
+    color: #f3ead3
+}
+
+/* La page ne défile pas derrière la popup */
+body:has(#popup[open]) {
+    overflow: hidden
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    #popup[open] {
+        animation: monter .35s ease-out
+    }
+}
+
+/* Popup large : image à droite, centrée verticalement */
+.popup-image {
+    display: none
+}
+
+@media(min-width:900px) {
+    #popup {
+        width: min(92vw, 62rem)
+    }
+
+    .popup-entete {
+        padding: 1rem 1.75rem 0
+    }
+
+    .popup-corps {
+        padding: 0 1.75rem 1.75rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto 1fr;
+        column-gap: 2rem
+    }
+
+    .popup-corps> :not(.popup-image) {
+        grid-column: 1
+    }
+
+    .popup-image {
+        display: block;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        justify-self: center;
+        width: 100%;
+        max-height: calc(90vh - 5rem);
+        object-fit: contain;
+        border-radius: 20px
     }
 }

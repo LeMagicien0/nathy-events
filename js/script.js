@@ -6,8 +6,8 @@ const NUMERO = "237699569726";
 const lien = t => "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(t);
 
 // Bouton flottant
-const msg = `Bonjour ${organisation_name}, j'aimerais soloiciter vos services !`
-document.getElementById("wa").href = lien(`${msg} ${organisation_name}`);
+const msg = `Bonjour ${organisation_name}, j'aimerais solliciter vos services !`;
+document.getElementById("wa").href = lien(msg);
 
 // Menu mobile : ouvre ou ferme, et se ferme après un clic sur un lien
 const menu = document.getElementById("menu"), nav = document.getElementById("nav");
@@ -95,12 +95,12 @@ form.onsubmit = e => {
     return `*${c.dataset.titre} :* ${valeur || "à préciser"}`;
   });
   const message = [
-    "Bonjour Nathy Events,", "",
+    `Bonjour ${organisation_name},`, "",
     `*Nom :* ${d.get("nom")}`,
     `*Offre :* ${d.get("offre")}`,
     ...details,
-    "*Besoin :*", d.get("besoin"), "",
-    "Merci."
+    d.get("besoin")?.trim() ? ("*Besoin :*", d.get("besoin"), "") : "",
+    "\n", "Merci."
   ].join("\n");
   window.open(lien(message), "_blank", "noopener");
 };

@@ -4,6 +4,7 @@
 
 <head>
   <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="./images/favicon/nathy-events-favicon-64.png">
   <!-- Indispensable au responsive : adapte la page à la largeur de l’écran -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nathy Events – Pâtisserie, traiteur, ateliers et jus</title>
@@ -45,29 +46,29 @@
           <div class="piste">
             <!-- Taille : 800 × 600 px (ratio 4:3), idéalement moins de 100 Ko chacune -->
             <!-- Images à remplacer dans images/ -->
-            <figure><img src="images/patisserie.svg" alt="Pâtisserie" width="800" height="600">
+            <figure><img src="images/chanel-cake.jpeg" alt="Pâtisserie" width="800" height="600">
               <figcaption>Pâtisserie</figcaption>
             </figure>
-            <figure><img src="images/traiteur.svg" alt="Service traiteur" width="800" height="600">
+            <figure><img src="images/neme-pili.jpeg" alt="Service traiteur" width="800" height="600">
               <figcaption>Service traiteur</figcaption>
             </figure>
-            <figure><img src="images/formation.svg" alt="Atelier formation" width="800" height="600">
+            <figure><img src="images/formation.jpg" alt="Atelier formation" width="800" height="600">
               <figcaption>Atelier formation</figcaption>
             </figure>
             <figure><img src="images/boissons/photo_baobab.png" alt="Jus de fruits" width="800" height="600">
               <figcaption>Jus de fruits</figcaption>
             </figure>
             <!-- Copie pour un défilement sans coupure -->
-            <figure aria-hidden="true"><img src="images/patisserie.svg" alt="" width="800" height="600">
+            <figure aria-hidden="true"><img src="images/white-cake.jpeg" alt="" width="800" height="600">
               <figcaption>Pâtisserie</figcaption>
             </figure>
-            <figure aria-hidden="true"><img src="images/traiteur.svg" alt="" width="800" height="600">
+            <figure aria-hidden="true"><img src="images/neme-pili.jpeg" alt="" width="800" height="600">
               <figcaption>Service traiteur</figcaption>
             </figure>
-            <figure aria-hidden="true"><img src="images/formation.svg" alt="" width="800" height="600">
+            <figure aria-hidden="true"><img src="images/formation.jpg" alt="" width="800" height="600">
               <figcaption>Atelier formation</figcaption>
             </figure>
-            <figure aria-hidden="true"><img src="images/boissons/photo_baobab.png" alt="" width="800" height="600">
+            <figure aria-hidden="true"><img src="images/boissons/photo_bissap.png" alt="" width="800" height="600">
               <figcaption>Jus de fruits</figcaption>
             </figure>
           </div>
@@ -80,21 +81,21 @@
       <h2>Nos offres</h2>
       <div class="grid">
         <article>
-          <div class="ph">Photo : pâtisserie</div>
+          <div class="ph"><img src="images/cupcake.jpeg" alt="Pâtisserie" width="800" height="600"></div>
           <div class="txt">
             <h3>Pâtisserie</h3>
             <p>Gâteaux et douceurs sur commande.</p>
           </div>
         </article>
         <article>
-          <div class="ph">Photo : service traiteur</div>
+          <div class="ph"><img src="images/cover.jpeg" alt="Service traiteur" width="800" height="600"></div>
           <div class="txt">
             <h3>Service traiteur</h3>
             <p>Réceptions, mariages et événements d’entreprise.</p>
           </div>
         </article>
         <article>
-          <div class="ph">Photo : atelier formation</div>
+          <div class="ph"><img src="images/formation.jpg" alt="" width="800" height="600"></div>
           <div class="txt">
             <h3>Atelier formation</h3>
             <p>Apprendre en petit groupe.</p>
@@ -121,6 +122,18 @@
         <div class="ph">Réalisation 4</div>
         <div class="ph">Réalisation 5</div>
         <div class="ph">Réalisation 6</div>
+      </div>
+    </section>
+    <section id="videos">
+      <h2>En vidéo</h2>
+      <div class="videos">
+        <!-- Clip local : MP4, 720p, moins de 10 Mo -->
+        <video controls playsinline preload="none" poster="images/img-wood-cake.jpg">
+          <source src="images/videos/wood-cakes-2.mp4" type="video/webm">
+        </video>
+        <!-- Vidéo YouTube : remplacer ID_VIDEO -->
+        <!-- <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Présentation de Nathy Events"
+          loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe> -->
       </div>
     </section>
     <!-- Présentation de l’entreprise (texte à compléter) -->
@@ -150,7 +163,7 @@
               <option>Atelier formation</option>
               <option>Boissons</option>
             </select></label>
-          <label>Votre besoin<textarea name="besoin" rows="4" required></textarea></label>
+          <label>Votre besoin<textarea name="besoin" rows="4"></textarea></label>
           <button class="btn">Envoyer sur WhatsApp</button>
         </form>
         <!-- Illustration : 800 × 900 px (portrait 8:9). Une photo de même ratio convient aussi -->

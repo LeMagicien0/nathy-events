@@ -131,7 +131,7 @@ popup.innerHTML = `
   <div class="popup-corps">
     <h2 id="popup-titre">Votre commande</h2>
     <!-- Illustration affichée sur grand écran : 800 × 900 px -->
-    <img class="popup-image" src="images/contact.svg" alt="" width="800" height="900">
+    <img class="popup-image" id="popup-image" src="images/contact.svg" alt="" width="800" height="900">
   </div>`;
 
 document.body.append(popup);
